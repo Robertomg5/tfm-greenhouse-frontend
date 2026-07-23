@@ -1,0 +1,17 @@
+<mat-card
+  class="strategy-card"
+  [class.strategy-card--selected]="selected()"
+  (click)="onClick()"
+  tabindex="0"
+  (keydown.enter)="onClick()"
+  (keydown.space)="onClick()"
+>
+  <div class="strategy-card__header">
+    <mat-icon class="strategy-card__icon">{{
+      selected() ? 'check_circle' : 'radio_button_unchecked'
+    }}</mat-icon>
+    <span class="strategy-card__label">{{ strategy().label }}</span>
+  </div>
+  <p class="strategy-card__philosophy">{{ strategy().philosophy }}</p>
+  <p class="strategy-card__description">{{ strategy().description }}</p>
+</mat-card>

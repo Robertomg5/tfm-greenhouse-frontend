@@ -1,0 +1,20 @@
+.live-chart {
+  padding: 20px;
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  &__canvas-wrap {
+    position: relative;
+    height: 360px;
+  }
+
+  &__empty {
+    margin: 0;
+    color: #777;
+    font-style: italic;
+  }
+}

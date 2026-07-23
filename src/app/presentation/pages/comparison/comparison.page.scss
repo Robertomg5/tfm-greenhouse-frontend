@@ -1,0 +1,46 @@
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+
+    button {
+      gap: 6px;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+
+    mat-form-field {
+      min-width: 240px;
+    }
+  }
+
+  &__selection-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  &__charts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}

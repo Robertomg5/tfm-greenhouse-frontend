@@ -1,0 +1,29 @@
+.duration-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: #444;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__field {
+    width: 110px;
+  }
+
+  mat-slider {
+    flex: 1;
+    min-width: 220px;
+  }
+}

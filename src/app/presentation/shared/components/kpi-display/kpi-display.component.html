@@ -1,0 +1,25 @@
+<mat-card class="kpi-display">
+  <h3 class="kpi-display__title">{{ title() }}</h3>
+
+  <div class="kpi-display__grid">
+    @for (row of rows(); track row.key) {
+      <div
+        class="kpi-display__item"
+        [matTooltip]="row.description"
+        matTooltipPosition="above"
+        matTooltipShowDelay="200"
+      >
+        <mat-icon class="kpi-display__icon">{{ row.icon }}</mat-icon>
+        <div class="kpi-display__content">
+          <span class="kpi-display__label">{{ row.label }}</span>
+          <span class="kpi-display__value">
+            {{ row.value | number: row.digits }}
+            @if (row.unit) {
+              <span class="kpi-display__unit">{{ row.unit }}</span>
+            }
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+</mat-card>

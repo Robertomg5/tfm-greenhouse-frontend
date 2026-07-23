@@ -1,0 +1,52 @@
+<section class="comparison">
+  <header class="comparison__header">
+    <div>
+      <h1 class="page-title">Comparación de escenarios</h1>
+      <p class="page-subtitle">
+        Tabla con todos los escenarios ejecutados. Marca varias filas para
+        generar gráficos de barras comparativos por KPI.
+      </p>
+    </div>
+    <button mat-stroked-button color="primary" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Refrescar
+    </button>
+  </header>
+
+  <mat-card class="comparison__controls">
+    <mat-form-field appearance="outline">
+      <mat-label>Filtrar por tipo</mat-label>
+      <mat-select
+        [value]="filter()"
+        (selectionChange)="setFilter($event.value)"
+      >
+        <mat-option value="all">Todos</mat-option>
+        <mat-option value="predefined">Predefinidos</mat-option>
+        <mat-option value="custom">Personalizados</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="comparison__selection-actions">
+      <button mat-button (click)="selectAll()">Seleccionar todos</button>
+      <button mat-button (click)="clearSelection()">Limpiar selección</button>
+    </div>
+  </mat-card>
+
+  @if (loading()) {
+    <app-loading-spinner message="Cargando escenarios…" />
+  } @else {
+    <app-scenarios-table
+      [scenarios]="filteredScenarios()"
+      [selectedIds]="selectedIds()"
+      [pdfLoadingId]="pdfLoadingId()"
+      (selectionToggle)="toggleSelection($event)"
+      (exportCsv)="exportCsv($event)"
+      (exportPdf)="exportPdf($event)"
+    />
+
+    <section class="comparison__charts">
+      <h2 class="comparison__section-title">Gráficos comparativos</h2>
+      <app-kpi-bar-chart [scenarios]="comparedScenarios()" />
+    </section>
+  }
+</section>

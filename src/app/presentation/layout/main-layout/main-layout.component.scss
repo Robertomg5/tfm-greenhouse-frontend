@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  &__header {
+    flex: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--gh-header-height);
+    padding: 0 20px;
+    background-color: var(--gh-green);
+    color: var(--gh-on-green);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  &__menu-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gh-on-green);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .pi {
+      font-size: 20px;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  &__brand-icon {
+    font-size: 22px;
+    color: #ffe082;
+  }
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  &__tag {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  &__container {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    // Fondo y texto del menú lateral (tokens M3 + fallback)
+    --mat-sidenav-container-background-color: var(--gh-green-dark);
+    --mat-sidenav-container-text-color: var(--gh-on-green);
+  }
+
+  &__sidenav {
+    width: var(--gh-sidebar-width);
+    border-right: none;
+    background-color: var(--gh-green-dark);
+    color: var(--gh-on-green);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.14);
+  }
+
+  &__content {
+    background-color: var(--gh-bg);
+  }
+
+  &__main {
+    padding: 28px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+// El contenedor interno del sidenav ocupa toda la altura para su propio scroll
+::ng-deep .layout__sidenav .mat-drawer-inner-container {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .layout__header {
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .layout__main {
+    padding: 16px;
+  }
+
+  .layout__tag {
+    display: none;
+  }
+
+  .layout__brand-text {
+    font-size: 16px;
+  }
+}

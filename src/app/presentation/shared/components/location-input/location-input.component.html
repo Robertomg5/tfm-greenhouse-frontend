@@ -1,0 +1,37 @@
+<mat-form-field appearance="outline" class="location-input">
+  <mat-label>Localización (población)</mat-label>
+  <input
+    matInput
+    type="text"
+    [formControl]="control"
+    [matAutocomplete]="auto"
+    placeholder="Ej. Valencia"
+  />
+
+  @if (searching()) {
+    <mat-spinner matSuffix diameter="18" />
+  } @else if (selected()) {
+    <button
+      matSuffix
+      mat-icon-button
+      type="button"
+      aria-label="Quitar localización"
+      (click)="clear()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  } @else {
+    <mat-icon matSuffix>place</mat-icon>
+  }
+
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    [displayWith]="displayFn"
+    (optionSelected)="onSelected($event.option.value)"
+  >
+    @for (loc of results(); track loc.latitude + '_' + loc.longitude) {
+      <mat-option [value]="loc">{{ loc.displayName }}</mat-option>
+    }
+  </mat-autocomplete>
+
+</mat-form-field>

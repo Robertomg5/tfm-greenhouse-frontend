@@ -1,0 +1,28 @@
+<div class="duration-selector">
+  <label class="duration-selector__label">
+    <mat-icon>event</mat-icon>
+    Duración de la simulación
+  </label>
+
+  <div class="duration-selector__controls">
+    <mat-slider [min]="min()" [max]="max()" step="1" discrete>
+      <input
+        matSliderThumb
+        [value]="value()"
+        (valueChange)="onChange($event)"
+      />
+    </mat-slider>
+
+    <mat-form-field appearance="outline" class="duration-selector__field">
+      <mat-label>Días</mat-label>
+      <input
+        matInput
+        type="number"
+        [min]="min()"
+        [max]="max()"
+        [value]="value()"
+        (change)="onChange($any($event.target).value)"
+      />
+    </mat-form-field>
+  </div>
+</div>

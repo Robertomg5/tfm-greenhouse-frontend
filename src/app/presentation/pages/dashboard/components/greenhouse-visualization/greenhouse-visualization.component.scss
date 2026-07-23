@@ -1,0 +1,122 @@
+.greenhouse-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  &__svg {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    display: block;
+    border-radius: 8px;
+
+    // En modo noche NO se cambia el color de los textos: todos van sobre
+    // una caja clara propia, así que mantienen su color oscuro original y
+    // siguen siendo legibles sobre el fondo nocturno.
+  }
+
+  // ── Animaciones de actuadores ──────────────────────
+
+  &__fan {
+    transition: opacity 0.3s ease;
+  }
+
+  // El grupo de aspas gira 360° alrededor del centro de su bounding box
+  // (que coincide con el centro del ventilador, 30,30 en su sistema local).
+  &__fan-blades {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  &__fan--on .greenhouse-viz__fan-blades {
+    animation: greenhouse-fan-spin 0.9s linear infinite;
+  }
+
+  &__drops circle {
+    animation: greenhouse-drop-fall 1s ease-in infinite;
+    transform-origin: center;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    &:nth-child(4) {
+      animation-delay: 0.45s;
+    }
+    &:nth-child(5) {
+      animation-delay: 0.6s;
+    }
+  }
+
+  // ── Leyenda ─────────────────────────────────────────
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 8px 4px 4px;
+    font-size: 12px;
+    color: #546e7a;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &--sun {
+      background: #ffb300;
+    }
+    &--temp {
+      background: #e53935;
+    }
+    &--hum {
+      background: #42a5f5;
+    }
+    &--soil {
+      background: #8d6e63;
+    }
+    &--tank {
+      background: #0288d1;
+    }
+    &--crop {
+      background: #66bb6a;
+    }
+  }
+}
+
+@keyframes greenhouse-fan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes greenhouse-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+}

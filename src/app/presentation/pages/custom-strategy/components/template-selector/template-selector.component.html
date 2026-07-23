@@ -1,0 +1,15 @@
+<div class="template-selector">
+  <mat-button-toggle-group
+    [value]="value()"
+    (change)="onChange($event.value)"
+    class="template-selector__group"
+  >
+    @for (template of templates; track template.id) {
+      <mat-button-toggle [value]="template.id" class="template-selector__option">
+        <mat-icon>{{ template.icon }}</mat-icon>
+        <span class="template-selector__label">{{ template.label }}</span>
+        <span class="template-selector__description">{{ template.description }}</span>
+      </mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+</div>

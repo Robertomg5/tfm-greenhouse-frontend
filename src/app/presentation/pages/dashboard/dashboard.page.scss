@@ -1,0 +1,198 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__strategy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--gh-green);
+  }
+
+  &__strategy-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__strategy-caption {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #7a887c;
+  }
+
+  &__strategy-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1b3a22;
+
+    mat-icon {
+      color: var(--gh-green);
+    }
+  }
+
+  &__strategy-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #607d8b;
+    max-width: 60ch;
+  }
+
+  &__strategy-select {
+    min-width: 260px;
+    margin-bottom: -1.25em; // compensa el espacio del subscript de mat-form-field
+  }
+
+  &__strategy-params {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--gh-green);
+  }
+
+  &__strategy-params-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gh-green-dark, #1b5e20);
+  }
+
+  &__strategy-params-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    button {
+      gap: 6px;
+    }
+  }
+
+  &__strategy-params-hint {
+    font-size: 13px;
+    color: #e65100;
+    font-style: italic;
+  }
+
+  &__alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #ffebee;
+    color: #b71c1c;
+    border-left: 4px solid #b71c1c;
+  }
+
+  &__weather {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 20px;
+    border-left: 4px solid #42a5f5;
+  }
+
+  &__weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__weather-caption {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #7a887c;
+  }
+
+  &__weather-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1b3a22;
+
+    small {
+      font-size: 13px;
+      font-weight: 400;
+      color: #607d8b;
+    }
+  }
+
+  &__weather-empty {
+    font-size: 14px;
+    color: #78909c;
+    font-style: italic;
+  }
+
+  &__weather-input {
+    min-width: 280px;
+  }
+
+  &__visualization {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__visualization-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    button {
+      gap: 6px;
+    }
+  }
+
+  &__tank-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #fff3e0;
+    color: #e65100;
+    border-left: 4px solid #fb8c00;
+    font-size: 14px;
+
+    mat-icon {
+      flex-shrink: 0;
+    }
+  }
+
+  &__sensors {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  &__section-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}

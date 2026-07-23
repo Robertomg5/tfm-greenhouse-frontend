@@ -1,0 +1,54 @@
+<form [formGroup]="form" class="scheduled-form">
+  <div formArrayName="windows" class="scheduled-form__list">
+    @for (window of windows.controls; track $index; let i = $index) {
+      <div [formGroupName]="i" class="scheduled-form__row">
+        <mat-form-field appearance="outline">
+          <mat-label>Inicio</mat-label>
+          <input
+            matInput
+            type="time"
+            formControlName="start"
+            step="60"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fin</mat-label>
+          <input
+            matInput
+            type="time"
+            formControlName="end"
+            step="60"
+          />
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          type="button"
+          color="warn"
+          [disabled]="windows.length <= 1"
+          (click)="removeWindow(i)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+
+        @if (window.errors?.['startMustBeBeforeEnd']) {
+          <p class="scheduled-form__error">
+            La hora de inicio debe ser anterior a la hora de fin.
+          </p>
+        }
+      </div>
+    }
+  </div>
+
+  <button
+    mat-stroked-button
+    type="button"
+    color="primary"
+    [disabled]="windows.length >= 10"
+    (click)="addWindow()"
+  >
+    <mat-icon>add</mat-icon>
+    Añadir ventana ({{ windows.length }}/10)
+  </button>
+</form>

@@ -1,0 +1,116 @@
+<section class="simulation">
+  <header>
+    <h1 class="page-title">Ejecutar simulación</h1>
+    <p class="page-subtitle">
+      Elige una de las 7 estrategias predefinidas y la duración (1 a 30 días).
+      La simulación se ejecuta a máxima velocidad en memoria.
+    </p>
+  </header>
+
+  <section class="simulation__strategies">
+    @for (strategy of strategies; track strategy.id) {
+      <app-strategy-card
+        [strategy]="strategy"
+        [selected]="selectedStrategy() === strategy.id"
+        (select)="selectStrategy(strategy.id)"
+      />
+    }
+  </section>
+
+  <mat-card class="simulation__controls">
+    @if (selectedStrategy() === 'threshold') {
+      <div class="simulation__params">
+        <h3 class="simulation__params-title">Parámetros de riego por umbral</h3>
+        <app-threshold-params-form
+          [initialValues]="thresholdDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      </div>
+    }
+
+    @if (selectedStrategy() === 'eco') {
+      <div class="simulation__params">
+        <h3 class="simulation__params-title">Parámetros de riego eco-eficiente</h3>
+        <app-threshold-params-form
+          [initialValues]="thresholdDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      </div>
+    }
+
+    @if (selectedStrategy() === 'scheduled') {
+      <div class="simulation__params">
+        <h3 class="simulation__params-title">Ventanas de riego programado</h3>
+        <app-scheduled-params-form
+          [initialWindows]="scheduledDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      </div>
+    }
+
+    @if (selectedStrategy() === 'predictive') {
+      <div class="simulation__params">
+        <h3 class="simulation__params-title">Parámetros de riego predictivo</h3>
+        <app-predictive-params-form
+          [initialValues]="predictiveDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      </div>
+    }
+
+    <app-duration-selector
+      [value]="durationDays()"
+      (valueChange)="onDurationChange($event)"
+    />
+
+    <app-location-input (locationChange)="onLocationChange($event)" />
+
+    <div class="simulation__actions">
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="!canRun()"
+        (click)="execute()"
+      >
+        <mat-icon>play_arrow</mat-icon>
+        Ejecutar simulación
+      </button>
+    </div>
+  </mat-card>
+
+  @if (running()) {
+    <app-loading-spinner message="Ejecutando simulación…" />
+  }
+
+  @if (result(); as scenario) {
+    <section class="simulation__result">
+      <header class="simulation__result-header">
+        <h2>Resultados — {{ scenario.name }}</h2>
+        <div class="simulation__result-actions">
+          <button
+            mat-flat-button
+            color="primary"
+            [disabled]="generatingPdf()"
+            (click)="downloadPdf()"
+          >
+            @if (generatingPdf()) {
+              <mat-spinner diameter="18" />
+            } @else {
+              <mat-icon>picture_as_pdf</mat-icon>
+            }
+            Generar PDF
+          </button>
+          <button mat-stroked-button color="primary" (click)="goToComparison()">
+            <mat-icon>analytics</mat-icon>
+            Ir a comparación
+          </button>
+        </div>
+      </header>
+      <app-kpi-display [kpi]="scenario.kpis" title="KPIs del escenario" />
+    </section>
+  }
+</section>

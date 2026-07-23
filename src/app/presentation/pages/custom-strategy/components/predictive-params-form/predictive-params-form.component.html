@@ -1,0 +1,66 @@
+<form [formGroup]="form" class="predictive-form">
+  <div class="predictive-form__row">
+    <mat-form-field appearance="outline">
+      <mat-label>Inicio ventana</mat-label>
+      <input matInput type="time" formControlName="window_start" step="60" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Fin ventana</mat-label>
+      <input matInput type="time" formControlName="window_end" step="60" />
+    </mat-form-field>
+  </div>
+
+  <div class="predictive-form__row">
+    <mat-form-field appearance="outline">
+      <mat-label>Límite preventivo (%)</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        max="100"
+        formControlName="preventive_limit"
+      />
+      <mat-hint>Riega preventivamente dentro de la ventana si humedad &lt; X</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Límite de seguridad (%)</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        max="100"
+        formControlName="safety_limit"
+      />
+      <mat-hint>Riego reactivo de emergencia si humedad &lt; X</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Humedad OFF (%)</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        max="100"
+        formControlName="moisture_off"
+      />
+    </mat-form-field>
+  </div>
+
+  @if (form.errors?.['windowOrder']) {
+    <p class="predictive-form__error">
+      El inicio de la ventana debe ser anterior al fin.
+    </p>
+  }
+  @if (form.errors?.['safetyLessThanPreventive']) {
+    <p class="predictive-form__error">
+      El límite de seguridad debe ser estrictamente menor que el límite preventivo.
+    </p>
+  }
+  @if (form.errors?.['preventiveLessThanOff']) {
+    <p class="predictive-form__error">
+      El límite preventivo debe ser estrictamente menor que la humedad OFF.
+    </p>
+  }
+</form>

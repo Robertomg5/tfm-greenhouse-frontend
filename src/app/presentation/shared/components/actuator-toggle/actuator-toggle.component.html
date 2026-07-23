@@ -1,0 +1,21 @@
+<mat-card class="actuator-toggle" [class.actuator-toggle--on]="actuator().active">
+  <div class="actuator-toggle__header">
+    <mat-icon>{{ icon }}</mat-icon>
+    <span class="actuator-toggle__label">{{ resolvedLabel }}</span>
+  </div>
+
+  <div class="actuator-toggle__body">
+    <span class="actuator-toggle__state">
+      {{ actuator().active ? 'Activo' : 'Inactivo' }}
+    </span>
+    <span class="actuator-toggle__power">{{ actuator().powerKw }} kW</span>
+  </div>
+
+  <mat-slide-toggle
+    [checked]="actuator().active"
+    [disabled]="disabled()"
+    (change)="onToggleChange($event.checked)"
+  >
+    Control manual
+  </mat-slide-toggle>
+</mat-card>

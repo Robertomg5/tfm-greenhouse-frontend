@@ -1,0 +1,49 @@
+.strategy-card {
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  &--selected {
+    border-color: #1976d2;
+    background-color: #e3f2fd;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__icon {
+    color: #1976d2;
+  }
+
+  &__label {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  &__philosophy {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1976d2;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.45;
+  }
+}

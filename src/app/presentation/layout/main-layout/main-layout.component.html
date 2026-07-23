@@ -1,0 +1,39 @@
+<div class="layout">
+  <header class="layout__header">
+    <button
+      type="button"
+      class="layout__menu-btn"
+      (click)="toggleSidebar()"
+      aria-label="Mostrar u ocultar el menú"
+    >
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+
+    <div class="layout__brand">
+      <i class="pi pi-sun layout__brand-icon" aria-hidden="true"></i>
+      <span class="layout__brand-text">Invernadero Inteligente</span>
+    </div>
+
+    <span class="layout__spacer"></span>
+
+    <span class="layout__tag">Simulación IoT · TFM</span>
+  </header>
+
+  <mat-sidenav-container class="layout__container">
+    <mat-sidenav
+      class="layout__sidenav"
+      [mode]="sidenavMode()"
+      [opened]="opened()"
+      (openedChange)="opened.set($event)"
+      [disableClose]="!isMobile()"
+    >
+      <app-navbar (navigate)="onNavigate()" />
+    </mat-sidenav>
+
+    <mat-sidenav-content class="layout__content">
+      <main class="layout__main">
+        <router-outlet />
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

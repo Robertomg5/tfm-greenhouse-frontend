@@ -1,0 +1,41 @@
+.scenarios-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+
+  &__search {
+    margin: 12px 16px 0;
+    max-width: 360px;
+  }
+
+  &__scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 1020px;
+    background-color: #fff;
+  }
+
+  th {
+    font-weight: 600;
+    color: #444;
+    white-space: nowrap;
+  }
+
+  &__no-data td {
+    padding: 24px;
+    text-align: center;
+    color: #777;
+    font-style: italic;
+  }
+
+  mat-paginator {
+    background-color: #fff;
+  }
+}

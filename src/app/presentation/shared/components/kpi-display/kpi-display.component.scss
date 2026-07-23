@@ -1,0 +1,51 @@
+.kpi-display {
+  padding: 20px;
+
+  &__title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  &__item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #f7f8fa;
+  }
+
+  &__icon {
+    color: #1976d2;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 12px;
+    color: #666;
+  }
+
+  &__value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #212121;
+  }
+
+  &__unit {
+    margin-left: 4px;
+    font-size: 12px;
+    color: #777;
+    font-weight: 400;
+  }
+}

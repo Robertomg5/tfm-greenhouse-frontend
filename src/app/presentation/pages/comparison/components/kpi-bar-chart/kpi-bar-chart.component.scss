@@ -1,0 +1,35 @@
+.kpi-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+
+  &__empty {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    color: #777;
+    font-style: italic;
+  }
+
+  &__card {
+    padding: 16px;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  &__unit {
+    font-size: 12px;
+    color: #777;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  &__canvas-wrap {
+    position: relative;
+    height: 240px;
+  }
+}

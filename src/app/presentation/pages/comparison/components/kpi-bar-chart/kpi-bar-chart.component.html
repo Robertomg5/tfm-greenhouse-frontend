@@ -1,0 +1,26 @@
+<div class="kpi-bar-chart">
+  @if (!scenarios().length) {
+    <p class="kpi-bar-chart__empty">
+      Selecciona al menos un escenario en la tabla para generar los gráficos comparativos.
+    </p>
+  } @else {
+    @for (chart of charts(); track chart.option.key) {
+      <mat-card class="kpi-bar-chart__card">
+        <h4 class="kpi-bar-chart__title">
+          {{ chart.option.label }}
+          @if (chart.option.unit) {
+            <span class="kpi-bar-chart__unit">({{ chart.option.unit }})</span>
+          }
+        </h4>
+        <div class="kpi-bar-chart__canvas-wrap">
+          <canvas
+            baseChart
+            [type]="chartType"
+            [data]="chart.data"
+            [options]="chartOptions"
+          ></canvas>
+        </div>
+      </mat-card>
+    }
+  }
+</div>

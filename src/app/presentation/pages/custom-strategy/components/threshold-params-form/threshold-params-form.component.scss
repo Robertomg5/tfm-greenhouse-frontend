@@ -1,0 +1,17 @@
+.threshold-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+
+  mat-form-field {
+    flex: 1 1 220px;
+  }
+
+  &__error {
+    flex-basis: 100%;
+    margin: 0;
+    color: #c62828;
+    font-size: 13px;
+  }
+}

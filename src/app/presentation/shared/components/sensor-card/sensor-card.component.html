@@ -1,0 +1,11 @@
+<mat-card class="sensor-card" [style.borderTopColor]="meta().color">
+  <div class="sensor-card__header">
+    <mat-icon [style.color]="meta().color">{{ meta().icon }}</mat-icon>
+    <span class="sensor-card__label">{{ meta().label }}</span>
+  </div>
+
+  <div class="sensor-card__value">
+    <span class="sensor-card__number">{{ sensor().value | number: '1.1-2' }}</span>
+    <span class="sensor-card__unit">{{ sensor().unit }}</span>
+  </div>
+</mat-card>

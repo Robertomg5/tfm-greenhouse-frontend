@@ -1,0 +1,65 @@
+.custom-strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__name-field {
+    max-width: 480px;
+  }
+
+  &__hint {
+    margin: 0;
+    color: #777;
+    font-style: italic;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      gap: 8px;
+    }
+  }
+
+  &__alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    background-color: #ffebee;
+    color: #b71c1c;
+    border-left: 4px solid #b71c1c;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+  }
+}

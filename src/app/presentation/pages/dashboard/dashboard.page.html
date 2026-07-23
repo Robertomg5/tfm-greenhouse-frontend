@@ -1,0 +1,165 @@
+<section class="dashboard">
+  <header class="dashboard__header">
+    <h1 class="page-title">Dashboard en vivo</h1>
+    <p class="page-subtitle">
+      Lectura de los 6 sensores virtuales actualizada cada 5 segundos.
+    </p>
+  </header>
+
+  <mat-card class="dashboard__strategy">
+    <div class="dashboard__strategy-info">
+      <span class="dashboard__strategy-caption">Estrategia en curso</span>
+      <span class="dashboard__strategy-value">
+        <mat-icon>{{ isManual() ? 'pan_tool' : 'smart_toy' }}</mat-icon>
+        {{ activeStrategyLabel() }}
+      </span>
+      <p class="dashboard__strategy-desc">{{ selectedDescription() }}</p>
+    </div>
+
+    <mat-form-field appearance="outline" class="dashboard__strategy-select">
+      <mat-label>Cambiar estrategia</mat-label>
+      <mat-select
+        [value]="selectedStrategy()"
+        [disabled]="changingStrategy()"
+        (selectionChange)="onStrategySelect($event.value)"
+      >
+        @for (option of strategyOptions; track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </mat-card>
+
+  @if (needsParams()) {
+    <mat-card class="dashboard__strategy-params">
+      <h3 class="dashboard__strategy-params-title">
+        Umbrales de la estrategia «{{ selectedLabel() }}»
+      </h3>
+
+      @if (paramType() === 'threshold') {
+        <app-threshold-params-form
+          [initialValues]="thresholdDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      }
+      @if (paramType() === 'scheduled') {
+        <app-scheduled-params-form
+          [initialWindows]="scheduledDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      }
+      @if (paramType() === 'predictive') {
+        <app-predictive-params-form
+          [initialValues]="predictiveDefaults()"
+          (valueChange)="onParamsChange($event)"
+          (validityChange)="onParamsValidityChange($event)"
+        />
+      }
+
+      <div class="dashboard__strategy-params-actions">
+        @if (selectedStrategy() !== activeStrategy()) {
+          <span class="dashboard__strategy-params-hint">
+            Pendiente de aplicar
+          </span>
+        }
+        <button
+          mat-flat-button
+          color="primary"
+          [disabled]="!paramFormValid() || changingStrategy()"
+          (click)="applySelectedStrategy()"
+        >
+          <mat-icon>check</mat-icon>
+          Aplicar estrategia
+        </button>
+      </div>
+    </mat-card>
+  }
+
+  <mat-card class="dashboard__weather">
+    <div class="dashboard__weather-info">
+      <span class="dashboard__weather-caption">Localización del invernadero</span>
+      @if (skyCondition(); as sky) {
+        <span class="dashboard__weather-value">
+          {{ sky.emoji }} {{ locationName() }} — {{ sky.label }}
+          <small>({{ cloudiness() * 100 | number: '1.0-0' }} % nubosidad)</small>
+        </span>
+      } @else {
+        <span class="dashboard__weather-empty">
+          Sin localización. La radiación usa cielo despejado.
+        </span>
+      }
+    </div>
+
+    <app-location-input
+      class="dashboard__weather-input"
+      (locationChange)="onLocationChange($event)"
+    />
+  </mat-card>
+
+  @if (errorMessage(); as msg) {
+    <div class="dashboard__alert">
+      <strong>Error:</strong> {{ msg }}
+    </div>
+  }
+
+  @if (loading()) {
+    <app-loading-spinner message="Conectando con el simulador…" />
+  } @else {
+    <section class="dashboard__visualization">
+      <div class="dashboard__visualization-header">
+        <h2 class="dashboard__section-title">Vista del invernadero</h2>
+        <button
+          mat-flat-button
+          color="primary"
+          [disabled]="refilling()"
+          (click)="refillTank()"
+        >
+          <mat-icon>water_drop</mat-icon>
+          Rellenar depósito
+        </button>
+      </div>
+
+      @if (emptyTank()) {
+        <div class="dashboard__tank-warning">
+          <mat-icon>warning</mat-icon>
+          El depósito de agua está vacío: el riego no puede activarse.
+          Pulsa «Rellenar depósito» para reponerlo.
+        </div>
+      }
+
+      <app-greenhouse-visualization
+        [sensors]="sensors()"
+        [actuators]="actuators()"
+        [cloudiness]="cloudiness()"
+      />
+    </section>
+
+    <section class="dashboard__sensors">
+      <h2 class="dashboard__section-title">Lecturas detalladas</h2>
+      <div class="dashboard__sensor-grid">
+        @for (sensor of sensors(); track sensor.name) {
+          <app-sensor-card [sensor]="sensor" />
+        }
+      </div>
+    </section>
+
+    @if (actuators(); as actuatorsState) {
+      <section class="dashboard__actuators">
+        <h2 class="dashboard__section-title">Actuadores</h2>
+        <app-actuator-control-panel
+          [state]="actuatorsState"
+          [busy]="togglingActuator()"
+          [manualMode]="isManual()"
+          (irrigationChange)="onIrrigationToggle($event)"
+          (ventilationChange)="onVentilationToggle($event)"
+        />
+      </section>
+    }
+
+    <section class="dashboard__chart">
+      <app-live-chart [history]="history()" />
+    </section>
+  }
+</section>

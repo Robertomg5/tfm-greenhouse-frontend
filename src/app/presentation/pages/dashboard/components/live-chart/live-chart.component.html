@@ -1,0 +1,15 @@
+<mat-card class="live-chart">
+  <h3 class="live-chart__title">Evolución reciente</h3>
+  @if (history().length > 1) {
+    <div class="live-chart__canvas-wrap">
+      <canvas
+        baseChart
+        [type]="chartType"
+        [data]="chartData()"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+  } @else {
+    <p class="live-chart__empty">Esperando lecturas para dibujar el gráfico…</p>
+  }
+</mat-card>

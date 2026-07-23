@@ -1,0 +1,58 @@
+:root {
+  /* Paleta verde del invernadero — cambia estos valores para reajustar el tema */
+  --gh-green: #2e7d32;
+  --gh-green-dark: #1b5e20;
+  --gh-green-darker: #14471a;
+  --gh-green-light: #4caf50;
+  --gh-green-accent: #81c784;
+  --gh-on-green: #ffffff;
+  /* Fondo de la pantalla principal: casi blanco, con un tono verde sutil */
+  --gh-bg: #eef5ec;
+  --gh-sidebar-width: 300px;
+  --gh-header-height: 64px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--gh-bg);
+  color: #212121;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #1b3a22;
+}
+
+.page-subtitle {
+  color: #5d6b60;
+  margin: 0 0 24px;
+}
+
+.flex-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

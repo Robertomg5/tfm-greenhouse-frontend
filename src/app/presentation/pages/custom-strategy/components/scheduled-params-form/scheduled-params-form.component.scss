@@ -1,0 +1,29 @@
+.scheduled-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    mat-form-field {
+      flex: 1 1 140px;
+    }
+  }
+
+  &__error {
+    flex-basis: 100%;
+    margin: 0;
+    color: #c62828;
+    font-size: 12px;
+  }
+}

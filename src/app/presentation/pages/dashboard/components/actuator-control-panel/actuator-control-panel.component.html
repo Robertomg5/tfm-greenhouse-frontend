@@ -1,0 +1,21 @@
+<div class="actuator-control-panel">
+  <app-actuator-toggle
+    [actuator]="state().irrigation"
+    [disabled]="busy() || !manualMode()"
+    label="Riego"
+    (toggle)="irrigationChange.emit($event)"
+  />
+  <app-actuator-toggle
+    [actuator]="state().ventilation"
+    [disabled]="busy() || !manualMode()"
+    label="Ventilación"
+    (toggle)="ventilationChange.emit($event)"
+  />
+
+  @if (!manualMode()) {
+    <p class="actuator-control-panel__hint">
+      Los actuadores los controla la estrategia activa. Cambia a
+      «Sin estrategia (control manual)» para manejarlos tú.
+    </p>
+  }
+</div>

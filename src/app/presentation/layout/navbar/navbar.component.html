@@ -1,0 +1,17 @@
+<nav class="sidebar-nav">
+  @for (item of items; track item.path) {
+    <a
+      class="sidebar-nav__link"
+      [routerLink]="item.path"
+      routerLinkActive="sidebar-nav__link--active"
+      matRipple
+      (click)="navigate.emit()"
+    >
+      <i class="pi {{ item.icon }} sidebar-nav__icon" aria-hidden="true"></i>
+      <span class="sidebar-nav__text">
+        <span class="sidebar-nav__label">{{ item.label }}</span>
+        <span class="sidebar-nav__hint">{{ item.hint }}</span>
+      </span>
+    </a>
+  }
+</nav>
